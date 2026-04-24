@@ -1,0 +1,2684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ULTIMATE PROJECT</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.383.0/umd/lucide.min.js"></script>
+
+<!-- Firebase -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getDatabase, ref, set, push, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  const firebaseConfig = {
+ apiKey: "AIzaSyAbrBZPUJipKwIKsd9WB3rSkYhncTkIMw0",
+  authDomain: "abonded-horror-tunnel-html.firebaseapp.com",
+  projectId: "abonded-horror-tunnel-html",
+  storageBucket: "abonded-horror-tunnel-html.firebasestorage.app",
+  messagingSenderId: "737760536169",
+  appId: "1:737760536169:web:df24f315987eb92a74a4f8"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  window._db = db;
+  window._ref = ref;
+  window._push = push;
+  window._set = set;
+  window._onValue = onValue;
+  window._remove = remove;
+  window._update = update;
+  window.firebaseReady = true;
+  document.dispatchEvent(new Event('firebaseReady'));
+</script>
+
+<style>
+:root {
+  --bg:       #181b24;
+  --bg2:      #202431;
+  --bg3:      #282d3e;
+  --bg4:      #313752;
+  --border:   rgba(255,255,255,0.12);
+  --border2:  rgba(255,255,255,0.22);
+  --text:     #f0f2fa;
+  --text2:    #b0b6d0;
+  --text3:    #6e75a0;
+  --purple:   #9b7eff;
+  --cyan:     #4ff5e4;
+  --pink:     #f472d8;
+  --green:    #3df59a;
+  --yellow:   #f8d448;
+  --red:      #f47070;
+  --grad1:    linear-gradient(135deg, #9b7eff, #4ff5e4);
+  --grad2:    linear-gradient(135deg, #f472d8, #9b7eff);
+  --grad3:    linear-gradient(135deg, #4ff5e4, #3df59a);
+  --card-glow: 0 8px 32px rgba(155,126,255,0.2);
+  --cyan-glow: 0 0 24px rgba(79,245,228,0.3);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  background: #181b24; /* prevents white flash before body bg loads */
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── SUBTLE BG ORBS ── */
+body::before {
+  content: '';
+  position: fixed;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(155,126,255,0.08) 0%, transparent 70%);
+  top: -200px; right: -200px;
+  pointer-events: none; z-index: 0;
+  will-change: auto;
+}
+body::after {
+  content: '';
+  position: fixed;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(79,245,228,0.06) 0%, transparent 70%);
+  bottom: -150px; left: -150px;
+  pointer-events: none; z-index: 0;
+  will-change: auto;
+}
+
+/* ── LAYOUT ── */
+.app-shell {
+  position: relative; z-index: 1;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 36px;
+  padding: 0 8px;
+}
+
+.logo-icon {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: var(--grad1);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 15px; color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(124,92,252,0.4);
+}
+
+.logo-text {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+  color: var(--text);
+}
+.logo-sub {
+  font-size: 0.68rem;
+  color: var(--text3);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: var(--text2);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  text-align: left;
+  width: 100%;
+  transition: all 0.18s;
+}
+
+.nav-item:hover {
+  background: var(--bg3);
+  color: var(--text);
+}
+
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(124,92,252,0.2), rgba(61,230,214,0.1));
+  color: var(--text);
+  border: 1px solid rgba(124,92,252,0.25);
+}
+
+.nav-icon {
+  width: 20px; height: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.sidebar-bottom {
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.firebase-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--text2);
+  font-family: 'DM Mono', monospace;
+}
+
+.status-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--text3);
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+.status-dot.connected { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.status-dot.error { background: var(--red); }
+
+/* ── MAIN CONTENT ── */
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+.page { display: none; }
+.page.active { display: block; animation: fadeUp 0.3s ease; }
+
+@keyframes fadeUp {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── PAGE HEADER ── */
+.page-header {
+  margin-bottom: 28px;
+}
+.page-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.page-title span {
+  background: var(--grad1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.page-sub {
+  font-size: 0.85rem;
+  color: var(--text2);
+  margin-top: 4px;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.22s;
+}
+
+.card:hover {
+  border-color: var(--border2);
+  box-shadow: var(--card-glow);
+}
+
+.card-pad { padding: 20px; }
+
+/* ── DASHBOARD GRID ── */
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.22s;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  opacity: 0.06;
+  transform: translate(30px, -30px);
+}
+
+.stat-card.c1::after { background: var(--purple); }
+.stat-card.c2::after { background: var(--cyan); }
+.stat-card.c3::after { background: var(--pink); }
+.stat-card.c4::after { background: var(--green); }
+
+.stat-card:hover {
+  border-color: var(--border2);
+  box-shadow: var(--card-glow);
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text2);
+  letter-spacing: 0.3px;
+}
+
+.stat-value {
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--text);
+  line-height: 1;
+}
+
+.stat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.stat-badge.purple { background: rgba(124,92,252,0.15); color: var(--purple); }
+.stat-badge.cyan { background: rgba(61,230,214,0.12); color: var(--cyan); }
+.stat-badge.pink { background: rgba(240,84,200,0.12); color: var(--pink); }
+.stat-badge.green { background: rgba(45,224,138,0.12); color: var(--green); }
+
+/* Overview nav cards */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.overview-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.overview-card:hover {
+  border-color: rgba(124,92,252,0.35);
+  box-shadow: var(--card-glow);
+}
+
+.overview-card-icon {
+  width: 44px; height: 44px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+
+.oc-purple { background: rgba(124,92,252,0.15); }
+.oc-cyan   { background: rgba(61,230,214,0.12); }
+.oc-pink   { background: rgba(240,84,200,0.12); }
+
+.overview-card-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+.overview-card-desc {
+  font-size: 0.8rem;
+  color: var(--text2);
+  line-height: 1.5;
+}
+.overview-card-arrow {
+  font-size: 0.8rem;
+  color: var(--text3);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+}
+
+/* Firebase notice */
+.notice-card {
+  background: rgba(245,200,66,0.06);
+  border: 1px solid rgba(245,200,66,0.2);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+.notice-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--yellow);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.notice-body {
+  font-size: 0.82rem;
+  color: var(--text2);
+  line-height: 1.6;
+}
+.notice-body a { color: var(--cyan); text-decoration: none; }
+.notice-body code {
+  color: var(--cyan);
+  background: var(--bg3);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem;
+}
+
+/* ── ITEMS PAGE ── */
+.toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.input-field {
+  flex: 1;
+  min-width: 160px;
+  padding: 11px 16px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.87rem;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.input-field:focus {
+  border-color: rgba(124,92,252,0.5);
+  box-shadow: 0 0 0 3px rgba(124,92,252,0.08);
+}
+
+.input-field::placeholder { color: var(--text3); }
+
+.btn {
+  padding: 11px 20px;
+  border-radius: 12px;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+  display: flex; align-items: center; gap: 7px;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--grad1);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(124,92,252,0.3);
+}
+.btn-primary:hover { box-shadow: 0 6px 20px rgba(124,92,252,0.45); }
+
+.btn-ghost {
+  background: var(--bg3);
+  color: var(--text2);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { border-color: var(--border2); color: var(--text); }
+
+.btn-danger {
+  background: rgba(240,84,84,0.1);
+  color: var(--red);
+  border: 1px solid rgba(240,84,84,0.2);
+  padding: 7px 12px;
+  font-size: 0.78rem;
+}
+.btn-danger:hover { background: rgba(240,84,84,0.2); }
+
+.btn-edit {
+  background: rgba(124,92,252,0.1);
+  color: var(--purple);
+  border: 1px solid rgba(124,92,252,0.2);
+  padding: 7px 14px;
+  font-size: 0.78rem;
+}
+.btn-edit:hover { background: rgba(124,92,252,0.18); }
+
+.btn-save {
+  background: rgba(45,224,138,0.1);
+  color: var(--green);
+  border: 1px solid rgba(45,224,138,0.25);
+  padding: 7px 14px;
+  font-size: 0.78rem;
+}
+.btn-save:hover { background: rgba(45,224,138,0.18); }
+
+/* Search bar */
+.search-wrap {
+  position: relative;
+  margin-bottom: 20px;
+}
+.search-wrap svg {
+  position: absolute;
+  left: 14px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text3);
+}
+.search-input {
+  width: 100%;
+  padding: 11px 16px 11px 42px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.87rem;
+  outline: none;
+  transition: border 0.2s;
+}
+.search-input:focus { border-color: rgba(124,92,252,0.4); }
+.search-input::placeholder { color: var(--text3); }
+
+/* Items grid */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.item-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  transition: all 0.2s;
+  animation: fadeUp 0.25s ease;
+  position: relative;
+}
+
+.item-card:hover {
+  border-color: rgba(124,92,252,0.3);
+  box-shadow: 0 4px 24px rgba(124,92,252,0.1);
+}
+
+.item-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text3);
+  margin-bottom: 6px;
+}
+
+.item-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.item-tag {
+  display: inline-flex;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: rgba(124,92,252,0.12);
+  color: var(--purple);
+  border: 1px solid rgba(124,92,252,0.2);
+  margin-bottom: 10px;
+}
+
+.item-name-input {
+  width: 100%;
+  background: var(--bg3);
+  border: 1px solid rgba(124,92,252,0.4);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  padding: 7px 12px;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.item-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 5rem 1rem;
+  color: var(--text3);
+  grid-column: 1 / -1;
+}
+.empty-state svg { margin-bottom: 1rem; opacity: 0.3; }
+.empty-state p { font-size: 0.87rem; }
+
+/* ── PANEL GLOW on active ── */
+.code-panel {
+  transition: box-shadow 0.3s ease;
+}
+.code-panel:focus-within {
+  box-shadow: 0 0 0 1.5px rgba(124,92,252,0.35), 0 8px 32px rgba(124,92,252,0.1);
+}
+
+/* ── TAB ripple effect ── */
+.code-tab-btn {
+  overflow: hidden;
+}
+.code-tab-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(124,92,252,0.25) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.code-tab-btn:active::after {
+  opacity: 1;
+  transition: opacity 0s;
+}
+
+/* ── Tab icon pulse when active ── */
+@keyframes iconGlow {
+  0%, 100% { filter: drop-shadow(0 0 3px rgba(124,92,252,0.5)); }
+  50%       { filter: drop-shadow(0 0 8px rgba(79,245,228,0.7)); }
+}
+.code-tab-btn.active svg {
+  animation: iconGlow 2.5s ease-in-out infinite;
+}
+
+/* ── Output line animations ── */
+@keyframes lineAppear {
+  from { opacity:0; transform: translateX(-6px); }
+  to   { opacity:1; transform: translateX(0); }
+}
+.output-line {
+  animation: lineAppear 0.18s ease both;
+}
+
+/* ── Progress bar glow ── */
+@keyframes progressGlow {
+  0%,100% { box-shadow: 0 0 6px rgba(124,92,252,0.5); }
+  50%     { box-shadow: 0 0 16px rgba(79,245,228,0.7); }
+}
+#analyzeProgress {
+  animation: progressGlow 1.2s ease-in-out infinite;
+}
+
+/* Desktop tab active underline accent */
+@media (min-width: 641px) {
+  .code-tab-btn.active::before {
+    content: '';
+    position: absolute;
+    bottom: 3px; left: 20%; right: 20%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--purple), var(--cyan));
+    border-radius: 2px;
+    box-shadow: 0 0 6px rgba(124,92,252,0.6);
+  }
+}
+.code-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* ── CODE TABS — always visible ── */
+.code-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 16px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 5px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated sliding pill behind active tab */
+.tab-pill {
+  position: absolute;
+  top: 5px; bottom: 5px;
+  background: linear-gradient(135deg, rgba(124,92,252,0.22), rgba(79,245,228,0.12));
+  border: 1px solid rgba(124,92,252,0.35);
+  border-radius: 11px;
+  box-shadow: 0 0 18px rgba(124,92,252,0.2), inset 0 1px 0 rgba(255,255,255,0.07);
+  transition: left 0.28s cubic-bezier(0.4, 0, 0.2, 1), width 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.code-tab-btn {
+  flex: 1;
+  padding: 10px 6px;
+  border: none;
+  background: transparent;
+  color: var(--text3);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: color 0.22s, transform 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  position: relative;
+  z-index: 1;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.code-tab-btn:active {
+  transform: scale(0.94);
+}
+
+.code-tab-btn.active {
+  color: var(--text);
+}
+
+.code-tab-btn svg {
+  transition: transform 0.22s, opacity 0.22s;
+  opacity: 0.55;
+}
+.code-tab-btn.active svg {
+  opacity: 1;
+  filter: drop-shadow(0 0 4px rgba(124,92,252,0.6));
+}
+
+/* ── PANEL ANIMATION ── */
+@keyframes panelSlideIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)   scale(1);    }
+}
+@keyframes panelFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Desktop: show all panels in grid, animate on load */
+.code-panel {
+  animation: panelFadeIn 0.35s ease both;
+}
+
+/* ── MOBILE overrides ── */
+@media (max-width: 640px) {
+  .code-layout { grid-template-columns: 1fr; }
+  /* hide all panels; JS adds .mobile-active to show selected */
+  .code-panel { display: none; }
+  .code-panel.mobile-active {
+    display: block;
+    animation: panelSlideIn 0.32s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+}
+
+/* ── TABLET (max 900px) ── */
+@media (max-width: 900px) {
+  .code-layout { grid-template-columns: 1fr; }
+  .sidebar { width: 64px; }
+  .sidebar .logo-text, .sidebar .nav-item span:not(.nav-icon) { display: none; }
+  .nav-item { justify-content: center; padding: 12px; }
+  .sidebar-logo { justify-content: center; padding: 0; }
+  .logo-text { display: none; }
+  .main-content { padding: 20px 16px; }
+}
+
+/* ── MOBILE (max 640px) ── */
+@media (max-width: 640px) {
+  /* Hide desktop sidebar */
+  .sidebar { display: none; }
+
+  /* App shell: column so topbar stacks above content */
+  .app-shell {
+    flex-direction: column;
+  }
+
+  /* Main content: no top padding (topbar handles it), bottom for nav bar */
+  .main-content {
+    padding: 16px 14px 100px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  /* Mobile top bar */
+  .mobile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .mobile-topbar .logo-icon { width: 32px; height: 32px; font-size: 12px; border-radius: 9px; }
+  .mobile-topbar .logo-text { display: block; font-size: 0.8rem; }
+  .mobile-topbar .logo-sub { display: block; }
+
+  .hamburger-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 6px;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+  .hamburger-btn span {
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--text2);
+    border-radius: 2px;
+  }
+
+  /* Drawer overlay */
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 200;
+  }
+
+  /* Drawer sidebar */
+  .sidebar-drawer {
+    position: fixed;
+    top: 0; left: -260px;
+    width: 220px;
+    height: 100vh;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    flex-direction: column;
+    padding: 14px 10px;
+    z-index: 300;
+    transition: left 0.25s ease;
+    overflow-y: auto;
+  }
+  .sidebar-drawer.open { left: 0; }
+
+  /* Bottom tab nav */
+  .bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    z-index: 100;
+    padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+  }
+
+  .bottom-nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text3);
+    font-size: 0.65rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    transition: color 0.15s;
+    min-height: 52px;
+    justify-content: center;
+  }
+  .bottom-nav-item.active { color: var(--purple); }
+  .bottom-nav-item svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Page headers */
+  .page-title { font-size: 1.25rem; }
+  .page-sub { font-size: 0.82rem; }
+  .page-header { margin-bottom: 18px; }
+
+  /* Stat grid: 2 equal cols */
+  .dash-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .stat-card { padding: 16px; gap: 8px; }
+  .stat-value { font-size: 1.7rem; }
+  .stat-label { font-size: 0.72rem; }
+  .stat-badge { font-size: 0.68rem; padding: 3px 8px; }
+
+  /* Overview cards: 1 col */
+  .overview-grid { grid-template-columns: 1fr; gap: 10px; }
+  .overview-card { padding: 16px; }
+
+  /* Items toolbar: fully stacked */
+  .toolbar { flex-direction: column; gap: 8px; }
+  .toolbar .input-field { min-width: unset; width: 100%; }
+  #newItemTag { max-width: unset !important; }
+  .toolbar .btn { width: 100%; justify-content: center; min-height: 48px; font-size: 0.95rem; }
+
+  /* Item cards: 1 col */
+  .items-grid { grid-template-columns: 1fr; gap: 10px; }
+  .item-card { padding: 16px; }
+  .item-actions { gap: 6px; }
+  .btn-edit, .btn-save, .btn-danger { min-height: 40px; font-size: 0.8rem; }
+
+  /* Code editor page header: stacked */
+  #page-code .page-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px;
+  }
+  #page-code .page-header > div:last-child {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #page-code .page-header .btn { flex: 1; justify-content: center; }
+  .code-textarea { min-height: 220px; font-size: 0.8rem; }
+  .output-area { min-height: 180px; font-size: 0.8rem; }
+
+  /* Hardware table: scrollable */
+  .hw-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; }
+  table { min-width: 460px; }
+  .search-wrap { margin-bottom: 12px; }
+
+  /* Libraries: 1 col */
+  .lib-grid { grid-template-columns: 1fr; gap: 8px; }
+  .lib-card { padding: 12px; }
+
+  /* Notice card */
+  .notice-card { padding: 14px 16px; }
+
+  /* Toast: above bottom nav */
+  .toast-container { bottom: 72px; right: 12px; left: 12px; }
+  .toast { font-size: 0.82rem; }
+
+  /* Panel footer */
+  .panel-footer { flex-wrap: wrap; gap: 8px; }
+
+  /* General button tap targets */
+  .btn { min-height: 44px; }
+  .nav-item { min-height: 44px; }
+  .input-field, .search-input { font-size: 16px; } /* prevents iOS zoom */
+
+  /* Drawer nav: compact, no large min-height */
+  #drawerNav .nav-item {
+    min-height: unset;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    gap: 10px;
+  }
+  #drawerNav .nav-icon {
+    width: 18px; height: 18px;
+  }
+  #drawerNav .nav-icon svg {
+    width: 18px; height: 18px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+/* Show mobile topbar only on mobile */
+.mobile-topbar { display: none; }
+.bottom-nav { display: none; }
+
+/* Ensure bottom nav SVGs always render as outlines */
+.bottom-nav-item svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 22px; height: 22px;
+  display: block;
+}
+/* overlay and drawer: hidden by default, shown on mobile via .open */
+.sidebar-overlay { display: none; }
+.sidebar-drawer { display: none; }
+
+@media (max-width: 640px) {
+  .mobile-topbar { display: flex; }
+  .bottom-nav { display: flex; }
+  .sidebar-overlay { display: none; }
+  .sidebar-drawer { display: none; }
+  .sidebar-overlay.open { display: block; }
+  .sidebar-drawer.open { display: flex; }
+}
+
+.code-panel {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 14px 18px;
+  background: var(--bg3);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.panel-title {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text);
+  display: flex; align-items: center; gap: 8px;
+}
+
+.panel-dots { display: flex; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot-red { background: #f05454; }
+.dot-yellow { background: #f5c842; }
+.dot-green { background: #2de08a; }
+
+.code-textarea {
+  width: 100%;
+  min-height: 300px;
+  background: #0b0d12;
+  color: #c9d1e0;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.83rem;
+  padding: 18px;
+  border: none;
+  outline: none;
+  resize: vertical;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.panel-footer {
+  padding: 12px 18px;
+  background: var(--bg3);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.board-select {
+  padding: 7px 12px;
+  background: var(--bg4);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.output-area {
+  padding: 18px;
+  min-height: 300px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  background: #0b0d12;
+  color: #7b8aa0;
+  overflow: auto;
+}
+
+.output-line { margin-bottom: 2px; }
+.output-line.info { color: var(--cyan); }
+.output-line.success { color: var(--green); }
+.output-line.warning { color: var(--yellow); }
+.output-line.error { color: var(--red); }
+.output-line.comment { color: #3d4860; }
+
+.progress-wrap { flex: 1; height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.progress-bar { height: 100%; background: var(--grad1); width: 0%; transition: width 0.3s; border-radius: 2px; }
+
+.mono-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text3);
+}
+
+/* Libraries */
+.lib-section {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  margin-top: 16px;
+}
+
+/* ZIP Upload Area */
+.zip-upload-area {
+  margin: 16px;
+  border: 2px dashed var(--border2);
+  border-radius: 14px;
+  padding: 24px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--bg3);
+  user-select: none;
+}
+.zip-upload-area:hover, .zip-upload-area.drag-over {
+  border-color: var(--purple);
+  background: rgba(124,92,252,0.06);
+}
+.zip-upload-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.zip-upload-sub {
+  font-size: 0.76rem;
+  color: var(--text3);
+}
+.uploaded-libs {
+  padding: 0 16px 12px;
+}
+.uploaded-lib-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 7px;
+  transition: border-color 0.18s;
+}
+.uploaded-lib-item:hover { border-color: var(--border2); }
+.uploaded-lib-name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.uploaded-lib-name span:first-of-type {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.uploaded-lib-size {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--text3);
+  flex-shrink: 0;
+}
+.lib-remove-btn {
+  background: rgba(240,84,84,0.1);
+  color: var(--red);
+  border: 1px solid rgba(240,84,84,0.2);
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  transition: all 0.18s;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.lib-remove-btn:hover { background: rgba(240,84,84,0.2); }
+.lib-empty-hint {
+  padding: 20px 16px;
+  text-align: center;
+  color: var(--text3);
+  font-size: 0.82rem;
+}
+
+.lib-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  padding: 16px;
+}
+
+.lib-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: all 0.18s;
+}
+
+.lib-card:hover { border-color: var(--border2); }
+
+.lib-name { font-size: 0.82rem; font-weight: 500; color: var(--text); }
+.lib-ver { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--text3); margin-top: 2px; }
+
+.lib-btn {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.18s;
+  font-family: 'DM Sans', sans-serif;
+  white-space: nowrap;
+}
+
+.lib-btn.not-installed { background: rgba(124,92,252,0.12); color: var(--purple); border: 1px solid rgba(124,92,252,0.25); }
+.lib-btn.installed { background: rgba(45,224,138,0.1); color: var(--green); border: 1px solid rgba(45,224,138,0.25); }
+
+/* ── HARDWARE PAGE ── */
+.hw-wrap {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+table { width: 100%; border-collapse: collapse; }
+thead tr { background: var(--bg3); border-bottom: 1px solid var(--border); }
+thead th {
+  padding: 13px 18px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text2);
+  text-align: left;
+  text-transform: uppercase;
+}
+tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--bg3); }
+tbody td { padding: 12px 18px; color: var(--text2); font-size: 0.87rem; }
+tbody td:first-child { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--text3); }
+tbody td:nth-child(2) { color: var(--text); font-weight: 500; }
+
+.cat-badge {
+  display: inline-flex;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.cat-micro   { background: rgba(124,92,252,0.12); color: var(--purple); border: 1px solid rgba(124,92,252,0.2); }
+.cat-sensor  { background: rgba(61,230,214,0.1);  color: var(--cyan);   border: 1px solid rgba(61,230,214,0.2); }
+.cat-display { background: rgba(245,200,66,0.1);  color: var(--yellow); border: 1px solid rgba(245,200,66,0.2); }
+.cat-passive { background: rgba(139,144,168,0.12);color: var(--text2);  border: 1px solid rgba(139,144,168,0.2); }
+.cat-power   { background: rgba(240,84,200,0.1);  color: var(--pink);   border: 1px solid rgba(240,84,200,0.2); }
+.cat-wireless{ background: rgba(245,84,84,0.1);   color: var(--red);    border: 1px solid rgba(245,84,84,0.2); }
+.cat-output  { background: rgba(45,224,138,0.1);  color: var(--green);  border: 1px solid rgba(45,224,138,0.2); }
+.cat-ic      { background: rgba(245,200,66,0.1);  color: var(--yellow); border: 1px solid rgba(245,200,66,0.2); }
+
+/* ── TOAST ── */
+.toast-container {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast {
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: toastIn 0.25s ease;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  /* backdrop-filter removed - causes blur on mobile */
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.toast.success { background: rgba(45,224,138,0.12); border: 1px solid rgba(45,224,138,0.3); color: var(--green); }
+.toast.error   { background: rgba(240,84,84,0.12);  border: 1px solid rgba(240,84,84,0.3);  color: var(--red); }
+.toast.info    { background: rgba(124,92,252,0.12); border: 1px solid rgba(124,92,252,0.3); color: var(--purple); }
+
+/* ── SVG ICON HELPERS ── */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.icon svg {
+  width: 1em;
+  height: 1em;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}
+.nav-icon .icon svg { width: 18px; height: 18px; }
+.overview-card-icon .icon svg { width: 22px; height: 22px; }
+.stat-badge .icon svg { width: 12px; height: 12px; }
+.panel-title .icon svg { width: 15px; height: 15px; }
+.notice-title .icon svg { width: 16px; height: 16px; }
+.btn .icon svg { width: 14px; height: 14px; }
+
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(124,92,252,0.5); }
+</style>
+</head>
+<body>
+
+<!-- ── MOBILE TOP BAR ── -->
+<header class="mobile-topbar">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div class="logo-icon">UP</div>
+    <div class="logo-text">Ultimate Project<div class="logo-sub">IoT Platform</div></div>
+  </div>
+  <button class="hamburger-btn" onclick="toggleDrawer()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ── MOBILE DRAWER OVERLAY ── -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleDrawer()"></div>
+
+<!-- ── MOBILE DRAWER SIDEBAR ── -->
+<aside class="sidebar-drawer" id="sidebarDrawer">
+  <div class="sidebar-logo" style="margin-bottom:16px;">
+    <div class="logo-icon" style="width:32px;height:32px;font-size:12px;">UP</div>
+    <div class="logo-text" style="font-size:0.8rem;">Ultimate Project<div class="logo-sub">IoT Platform</div></div>
+  </div>
+  <nav class="sidebar-nav" id="drawerNav" style="gap:2px;">
+    <button class="nav-item active" onclick="switchPage('dashboard');toggleDrawer()" style="padding:9px 12px;">
+      <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+      <span>Dashboard</span>
+    </button>
+    <button class="nav-item" onclick="switchPage('items');toggleDrawer()" style="padding:9px 12px;">
+      <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg></span>
+      <span>Item Manager</span>
+    </button>
+    <button class="nav-item" onclick="switchPage('code');toggleDrawer()" style="padding:9px 12px;">
+      <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+      <span>Code Editor</span>
+    </button>
+    <button class="nav-item" onclick="switchPage('hardware');toggleDrawer()" style="padding:9px 12px;">
+      <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+      <span>Hardware</span>
+    </button>
+  </nav>
+  <div class="sidebar-bottom" style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border);">
+    <div class="firebase-pill">
+      <div class="status-dot" id="fbDotDrawer"></div>
+      <span id="fbStatusDrawer">Connecting…</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ── BOTTOM NAV (mobile only) ── -->
+<nav class="bottom-nav" id="bottomNav">
+  <button class="bottom-nav-item active" onclick="switchPage('dashboard')" data-page="dashboard">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    Home
+  </button>
+  <button class="bottom-nav-item" onclick="switchPage('items')" data-page="items">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+    Items
+  </button>
+  <button class="bottom-nav-item" onclick="switchPage('code')" data-page="code">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+    Code
+  </button>
+  <button class="bottom-nav-item" onclick="switchPage('hardware')" data-page="hardware">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+    Hardware
+  </button>
+</nav>
+
+<div class="app-shell">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">UP</div>
+      <div class="logo-text">
+        Ultimate Project
+        <div class="logo-sub">IoT Platform</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" onclick="switchPage('dashboard')">
+        <span class="nav-icon"><span class="icon"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span></span>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" onclick="switchPage('items')">
+        <span class="nav-icon"><span class="icon"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg></span></span>
+        <span>Item Manager</span>
+      </button>
+      <button class="nav-item" onclick="switchPage('code')">
+        <span class="nav-icon"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span></span>
+        <span>Code Editor</span>
+      </button>
+      <button class="nav-item" onclick="switchPage('hardware')">
+        <span class="nav-icon"><span class="icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span></span>
+        <span>Hardware</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="firebase-pill">
+        <div class="status-dot" id="fbDot"></div>
+        <span id="fbStatus">Connecting…</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="main-content">
+
+    <!-- ─ DASHBOARD PAGE ─ -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div class="page-title">Good to see you, <span>Builder</span> <span class="icon" style="font-size:1.4rem; vertical-align:middle; color:var(--yellow);"><svg viewBox="0 0 24 24" style="width:1.3rem;height:1.3rem;"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span></div>
+        <div class="page-sub">Manage your IoT platform from one place.</div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="dash-grid">
+        <div class="stat-card c1">
+          <div class="stat-label">Total Items</div>
+          <div class="stat-value" id="dashItemCount">0</div>
+          <div class="stat-badge purple"><span class="icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span> Synced to Firebase</div>
+        </div>
+        <div class="stat-card c2">
+          <div class="stat-label">Hardware Modules</div>
+          <div class="stat-value">34</div>
+          <div class="stat-badge cyan"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></span> In inventory</div>
+        </div>
+        <div class="stat-card c3">
+          <div class="stat-label">ESP8266 Boards</div>
+          <div class="stat-value">2</div>
+          <div class="stat-badge pink"><span class="icon"><svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span> Wireless MCU</div>
+        </div>
+        <div class="stat-card c4">
+          <div class="stat-label">Saved Code Files</div>
+          <div class="stat-value" id="dashLibCount">0</div>
+          <div class="stat-badge green"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Stored in Firebase</div>
+        </div>
+      </div>
+
+      <!-- Firebase notice -->
+      <div id="fbSetupNotice" style="display:none;" class="notice-card">
+        <div class="notice-title"><span class="icon"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span> Firebase Setup Required</div>
+        <div class="notice-body">
+          Replace the Firebase config in the <code>&lt;script type="module"&gt;</code> block at the top of this file with your credentials.<br><br>
+          <strong>Steps:</strong> Go to <a href="https://console.firebase.google.com" target="_blank">Firebase Console</a> → Create Project → Realtime Database → Get Config → Paste here.
+        </div>
+      </div>
+
+      <!-- Quick nav cards -->
+      <div class="page-title" style="font-size:1.1rem; margin-bottom:14px;">Quick Access</div>
+      <div class="overview-grid">
+        <div class="overview-card" onclick="switchPage('items')">
+          <div class="overview-card-icon oc-purple"><span class="icon" style="color:var(--purple)"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg></span></div>
+          <div class="overview-card-title">Item Manager</div>
+          <div class="overview-card-desc">Add, edit, and manage all project items. Changes sync instantly across all devices via Firebase.</div>
+          <div class="overview-card-arrow">Open <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+        <div class="overview-card" onclick="switchPage('code')">
+          <div class="overview-card-icon oc-cyan"><span class="icon" style="color:var(--cyan)"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span></div>
+          <div class="overview-card-title">Code Editor</div>
+          <div class="overview-card-desc">Paste or type Arduino/ESP8266 code. Get instant analysis and manage library installs.</div>
+          <div class="overview-card-arrow">Open <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+        <div class="overview-card" onclick="switchPage('hardware')">
+          <div class="overview-card-icon oc-pink"><span class="icon" style="color:var(--pink)"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span></div>
+          <div class="overview-card-title">Hardware List</div>
+          <div class="overview-card-desc">Complete component inventory: 34 hardware modules including sensors, MCUs, and displays.</div>
+          <div class="overview-card-arrow">Open <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ ITEMS PAGE ─ -->
+    <div class="page" id="page-items">
+      <div class="page-header">
+        <div class="page-title">Item <span>Manager</span></div>
+        <div class="page-sub">Add and manage your project components.</div>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" class="input-field" id="newItemName" placeholder="Item name…" />
+        <input type="text" class="input-field" id="newItemTag" placeholder="Tag (optional)" style="max-width:160px;" />
+        <button class="btn btn-primary" onclick="addItem()">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Item
+        </button>
+      </div>
+
+      <div class="search-wrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" class="search-input" id="itemSearch" placeholder="Search items…" oninput="filterItems()" />
+      </div>
+
+      <div class="items-grid" id="itemsGrid">
+        <div class="empty-state">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2"/></svg>
+          <p>No items yet — add your first one above!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ CODE EDITOR PAGE ─ -->
+    <div class="page" id="page-code">
+      <div class="page-header" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div class="page-title">Code <span>Editor</span></div>
+          <div class="page-sub">Write and save your code — synced to Firebase for anyone to access.</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="analyzeCode()">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Analyze
+          </button>
+          <button class="btn btn-primary" onclick="saveCode()">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Save
+          </button>
+          <button class="btn btn-ghost" onclick="loadLastCode()">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Load
+          </button>
+          <button class="btn btn-ghost" onclick="clearEditor()">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile-only tab switcher for code panels -->
+      <div class="code-tabs" id="codeTabs">
+        <div class="tab-pill"></div>
+        <button class="code-tab-btn active" id="tabInput" onclick="switchCodeTab('input')">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Editor
+        </button>
+        <button class="code-tab-btn" id="tabOutput" onclick="switchCodeTab('output')">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Output
+        </button>
+        <button class="code-tab-btn" id="tabSaved" onclick="switchCodeTab('saved')">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Saved
+        </button>
+        <button class="code-tab-btn" id="tabLibs" onclick="switchCodeTab('libs')">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Libraries
+        </button>
+      </div>
+
+      <div class="code-layout">
+        <!-- Input -->
+        <div class="code-panel" id="codeInputPanel">
+          <div class="panel-header">
+            <div class="panel-dots">
+              <div class="dot dot-red"></div>
+              <div class="dot dot-yellow"></div>
+              <div class="dot dot-green"></div>
+            </div>
+            <div class="panel-title">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              Code Input
+            </div>
+            <div class="mono-tag" id="lineCount">0 lines</div>
+          </div>
+          <textarea class="code-textarea" id="codeInput" placeholder="// Paste or type your Arduino / ESP8266 code here
+// Example:
+#include &lt;ESP8266WiFi.h&gt;
+
+const char* ssid = &quot;YourNetwork&quot;;
+const char* password = &quot;YourPassword&quot;;
+
+void setup() {
+  Serial.begin(115200);
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(&quot;.&quot;);
+  }
+  Serial.println(&quot;Connected!&quot;);
+}
+
+void loop() {
+  // Your code here
+}" oninput="updateLineCount()"></textarea>
+          <div class="panel-footer">
+            <div class="mono-tag">UTF-8 · Arduino C++</div>
+            <span id="saveTimestamp" class="mono-tag" style="margin-left:auto;"></span>
+          </div>
+        </div>
+
+        <!-- Output Panel -->
+        <div class="code-panel" id="codeOutputPanel">
+          <div class="panel-header">
+            <div class="panel-dots">
+              <div class="dot dot-red"></div>
+              <div class="dot dot-yellow"></div>
+              <div class="dot dot-green"></div>
+            </div>
+            <div class="panel-title">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Output
+            </div>
+            <button onclick="clearOutput()" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:0.78rem;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:4px;">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              Clear
+            </button>
+          </div>
+          <div class="output-area" id="outputArea">
+            <div class="output-line comment">// Output will appear here after analysis</div>
+            <div class="output-line comment">// Click Analyze to process your code</div>
+          </div>
+          <div class="panel-footer">
+            <div class="progress-wrap">
+              <div class="progress-bar" id="analyzeProgress"></div>
+            </div>
+            <div class="mono-tag" id="analyzeStatus">READY</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second row: Saved Files + Libraries -->
+      <div class="code-layout" style="margin-top:16px;">
+
+        <!-- Saved Files Panel -->
+        <div class="code-panel" id="codeSavedPanel">
+          <div class="panel-header">
+            <div class="panel-dots">
+              <div class="dot dot-red"></div>
+              <div class="dot dot-yellow"></div>
+              <div class="dot dot-green"></div>
+            </div>
+            <div class="panel-title">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Saved Files
+            </div>
+            <button onclick="refreshSavedFiles()" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:0.78rem;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:5px;">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              Refresh
+            </button>
+          </div>
+          <div id="savedFilesList" style="padding:16px; min-height:260px; max-height:320px; overflow-y:auto;">
+            <div class="output-line comment" style="padding:4px 0; font-family:'DM Mono',monospace; font-size:0.82rem;">// Loading saved files…</div>
+          </div>
+          <div class="panel-footer">
+            <div class="mono-tag" id="savedFilesCount">— files saved</div>
+          </div>
+        </div>
+
+        <!-- Libraries Panel -->
+        <div class="code-panel" id="codeLibsPanel">
+          <div class="panel-header">
+            <div class="panel-dots">
+              <div class="dot dot-red"></div>
+              <div class="dot dot-yellow"></div>
+              <div class="dot dot-green"></div>
+            </div>
+            <div class="panel-title">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              Libraries
+            </div>
+            <span class="mono-tag" id="libCountTag">0 uploaded</span>
+          </div>
+
+          <!-- ZIP Drop Zone -->
+          <div class="zip-upload-area" id="zipDropZone" onclick="document.getElementById('zipFileInput').click()">
+            <input type="file" id="zipFileInput" accept=".zip" multiple style="display:none;" onchange="handleZipUpload(event)" />
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--purple);margin-bottom:10px;display:block;margin-left:auto;margin-right:auto;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            <div class="zip-upload-title">Drop .zip library files here</div>
+            <div class="zip-upload-sub">or click to browse your files</div>
+          </div>
+
+          <!-- Uploaded libs list -->
+          <div class="uploaded-libs" id="uploadedLibsList" style="max-height:200px;overflow-y:auto;">
+            <div class="lib-empty-hint">No libraries added yet. Upload a .zip file above.</div>
+          </div>
+
+          <!-- Built-in / popular library reference -->
+          <div style="padding:0 16px 16px;">
+            <div style="font-size:0.75rem;font-weight:600;color:var(--text3);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:8px;padding-top:8px;border-top:1px solid var(--border);">Popular Arduino / ESP Libraries</div>
+            <div id="builtinLibsList" style="display:flex;flex-direction:column;gap:5px;max-height:200px;overflow-y:auto;"></div>
+          </div>
+
+          <div class="panel-footer">
+            <div class="mono-tag">Only .zip format accepted for upload</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ─ HARDWARE PAGE ─ -->
+    <div class="page" id="page-hardware">
+      <div class="page-header" style="display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div class="page-title">Hardware <span>Components</span></div>
+          <div class="page-sub">34 modules in inventory</div>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" class="search-input" id="hwSearch" placeholder="Search components…" oninput="filterHardware()" />
+      </div>
+
+      <div class="hw-wrap">
+        <table id="hwTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Component</th>
+              <th>Category</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="hwBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ── DATA ──
+const hardware = [
+  { id:1,  name:"Arduino UNO",               cat:"Microcontroller", cls:"cat-micro" },
+  { id:2,  name:"Arduino Nano",              cat:"Microcontroller", cls:"cat-micro" },
+  { id:3,  name:"ESP-8266 (×2)",             cat:"Wireless MCU",    cls:"cat-wireless" },
+  { id:4,  name:"LCD Display",               cat:"Display",         cls:"cat-display" },
+  { id:5,  name:"Motion Sensor",             cat:"Sensor",          cls:"cat-sensor" },
+  { id:6,  name:"Rain Drop Module",          cat:"Sensor",          cls:"cat-sensor" },
+  { id:7,  name:"Voltage Meter",             cat:"Measurement",     cls:"cat-passive" },
+  { id:8,  name:"4×4 Keypad",               cat:"Input",           cls:"cat-passive" },
+  { id:9,  name:"Servo Motor (180°)",        cat:"Actuator",        cls:"cat-output" },
+  { id:10, name:"Ultrasonic Sensor",         cat:"Sensor",          cls:"cat-sensor" },
+  { id:11, name:"IR Sensor",                 cat:"Sensor",          cls:"cat-sensor" },
+  { id:12, name:"Wireless Mic",              cat:"Wireless",        cls:"cat-wireless" },
+  { id:13, name:"Wired Mic",                 cat:"Input",           cls:"cat-passive" },
+  { id:14, name:"Buzzer",                    cat:"Output",          cls:"cat-output" },
+  { id:15, name:"Temperature Sensor",        cat:"Sensor",          cls:"cat-sensor" },
+  { id:16, name:"Bread Board",               cat:"Passive",         cls:"cat-passive" },
+  { id:17, name:"Gear Motor",                cat:"Actuator",        cls:"cat-output" },
+  { id:18, name:"IC-3335",                   cat:"IC",              cls:"cat-ic" },
+  { id:19, name:"LM35x IC",                  cat:"IC",              cls:"cat-ic" },
+  { id:20, name:"Resistor",                  cat:"Passive",         cls:"cat-passive" },
+  { id:21, name:"Jumper Wire",               cat:"Passive",         cls:"cat-passive" },
+  { id:22, name:"Push Button",               cat:"Input",           cls:"cat-passive" },
+  { id:23, name:"Relay",                     cat:"Control",         cls:"cat-output" },
+  { id:24, name:"Capacitor",                 cat:"Passive",         cls:"cat-passive" },
+  { id:25, name:"LED",                       cat:"Output",          cls:"cat-output" },
+  { id:26, name:"LDR",                       cat:"Sensor",          cls:"cat-sensor" },
+  { id:27, name:"Transistor",                cat:"IC",              cls:"cat-ic" },
+  { id:28, name:"Fuse",                      cat:"Protection",      cls:"cat-passive" },
+  { id:29, name:"Remote Sensor",             cat:"Sensor",          cls:"cat-sensor" },
+  { id:30, name:"Potane Flow Meter",         cat:"Sensor",          cls:"cat-sensor" },
+  { id:31, name:"Chargeable Lithium Battery",cat:"Power",           cls:"cat-power" },
+  { id:32, name:"Voltage Booster",           cat:"Power",           cls:"cat-power" },
+  { id:33, name:"USB Cable",                 cat:"Power",           cls:"cat-power" },
+  { id:34, name:"9 Volt Battery",            cat:"Power",           cls:"cat-power" },
+];
+
+let allItems = {};
+
+// ── NAV ──
+function switchPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  const map = { dashboard:0, items:1, code:2, hardware:3 };
+  // Desktop sidebar
+  const sidebarItems = document.querySelectorAll('.sidebar .nav-item');
+  sidebarItems.forEach(t => t.classList.remove('active'));
+  if (sidebarItems[map[page]]) sidebarItems[map[page]].classList.add('active');
+  // Drawer nav
+  const drawerItems = document.querySelectorAll('#drawerNav .nav-item');
+  drawerItems.forEach(t => t.classList.remove('active'));
+  if (drawerItems[map[page]]) drawerItems[map[page]].classList.add('active');
+  // Bottom nav
+  document.querySelectorAll('.bottom-nav-item').forEach(t => {
+    t.classList.toggle('active', t.dataset.page === page);
+  });
+  document.querySelector('.main-content').scrollTop = 0;
+}
+
+// ── MOBILE DRAWER ──
+function toggleDrawer() {
+  document.getElementById('sidebarDrawer').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('open');
+}
+
+// ── TOAST ──
+function showToast(msg, type = 'info') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  const icons = {
+    success: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+    error:   `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+    info:    `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`
+  };
+  t.innerHTML = `<span>${icons[type] || '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>'}</span> ${msg}`;
+  c.appendChild(t);
+  setTimeout(() => { t.style.opacity='0'; t.style.transform='translateX(12px)'; t.style.transition='0.25s'; setTimeout(()=>t.remove(),250); }, 3000);
+}
+
+// ── FIREBASE HELPERS ──
+function onFirebaseReady(cb) {
+  if (window.firebaseReady) { cb(); return; }
+  // Use a one-time listener so we don't stack multiple callbacks
+  const handler = () => { document.removeEventListener('firebaseReady', handler); cb(); };
+  document.addEventListener('firebaseReady', handler);
+  // Safety timeout: if Firebase never fires, run cb anyway so UI isn't frozen
+  setTimeout(() => {
+    if (!window.firebaseReady) { document.removeEventListener('firebaseReady', handler); cb(); }
+  }, 5000);
+}
+
+function setFbStatus(connected) {
+  ['fbDot','fbDotDrawer'].forEach(id => {
+    const dot = document.getElementById(id);
+    if (dot) dot.className = 'status-dot ' + (connected ? 'connected' : 'error');
+  });
+  ['fbStatus','fbStatusDrawer'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = connected ? 'Live' : 'Offline';
+  });
+}
+
+// ── ITEMS ──
+function renderItems(items) {
+  const grid = document.getElementById('itemsGrid');
+  const search = document.getElementById('itemSearch')?.value?.toLowerCase() || '';
+  const filtered = Object.entries(items).filter(([id, item]) =>
+    !search || item.name.toLowerCase().includes(search) || (item.tag||'').toLowerCase().includes(search)
+  );
+
+  document.getElementById('dashItemCount').textContent = Object.keys(items).length;
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty-state">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2"/></svg>
+      <p>${search ? 'No items match your search.' : 'No items yet — add your first one above!'}</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(([id, item], i) => `
+    <div class="item-card" id="card-${id}">
+      <div class="item-num">#${String(i+1).padStart(3,'0')}</div>
+      ${item.tag ? `<div class="item-tag">${item.tag}</div>` : ''}
+      <div class="item-name" id="name-${id}">${item.name}</div>
+      <input class="item-name-input" id="input-${id}" value="${item.name}" style="display:none;" />
+      <div class="item-actions">
+        <button class="btn btn-edit" id="editBtn-${id}" onclick="toggleEdit('${id}')"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Edit</button>
+        <button class="btn btn-save" id="saveBtn-${id}" onclick="saveItem('${id}')" style="display:none;"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Save</button>
+        <button class="btn btn-danger" onclick="deleteItem('${id}')"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterItems() { renderItems(allItems); }
+
+function toggleEdit(id) {
+  const nameEl = document.getElementById(`name-${id}`);
+  const inputEl = document.getElementById(`input-${id}`);
+  const editBtn = document.getElementById(`editBtn-${id}`);
+  const saveBtn = document.getElementById(`saveBtn-${id}`);
+  const editing = inputEl.style.display === 'none';
+  nameEl.style.display = editing ? 'none' : 'block';
+  inputEl.style.display = editing ? 'block' : 'none';
+  editBtn.style.display = editing ? 'none' : 'flex';
+  saveBtn.style.display = editing ? 'flex' : 'none';
+  if (editing) inputEl.focus();
+}
+
+function addItem() {
+  const nameInput = document.getElementById('newItemName');
+  const tagInput = document.getElementById('newItemTag');
+  const name = nameInput.value.trim();
+  if (!name) { showToast('Enter an item name', 'error'); return; }
+
+  // Always add locally immediately so the UI responds
+  const localId = 'local_' + Date.now();
+  allItems[localId] = { name, tag: tagInput.value.trim(), createdAt: Date.now() };
+  renderItems(allItems);
+  nameInput.value = ''; tagInput.value = '';
+  nameInput.focus();
+
+  // Try to sync to Firebase in the background
+  if (window.firebaseReady) {
+    try {
+      const itemsRef = window._ref(window._db, 'items');
+      const newRef = window._push(itemsRef);
+      window._set(newRef, allItems[localId]).then(() => {
+        // Remove local copy once Firebase has it (Firebase listener will re-add it with real key)
+        delete allItems[localId];
+        showToast('Item added & synced!', 'success');
+      }).catch(() => {
+        showToast('Item added (local)', 'info');
+      });
+    } catch(e) {
+      showToast('Item added (local)', 'info');
+    }
+  } else {
+    showToast('Item added!', 'success');
+  }
+}
+
+function saveItem(id) {
+  const newName = document.getElementById(`input-${id}`).value.trim();
+  if (!newName) return;
+  // Update locally immediately
+  if (allItems[id]) { allItems[id].name = newName; renderItems(allItems); }
+  toggleEdit(id);
+  // Try Firebase in background
+  if (window.firebaseReady) {
+    try { window._update(window._ref(window._db, `items/${id}`), { name: newName }); } catch(e) {}
+  }
+  showToast('Item saved!', 'success');
+}
+
+function deleteItem(id) {
+  // Remove locally immediately
+  delete allItems[id];
+  renderItems(allItems);
+  showToast('Item deleted', 'error');
+  // Try Firebase in background
+  if (window.firebaseReady) {
+    try { window._remove(window._ref(window._db, `items/${id}`)); } catch(e) {}
+  }
+}
+
+// ── CODE EDITOR ──
+function updateLineCount() {
+  const lines = document.getElementById('codeInput').value.split('\n').length;
+  document.getElementById('lineCount').textContent = lines + ' lines';
+}
+
+function clearEditor() { document.getElementById('codeInput').value = ''; updateLineCount(); }
+function clearOutput() { document.getElementById('outputArea').innerHTML = '<div class="output-line comment">// Output cleared</div>'; }
+
+function analyzeCode() {
+  const code = document.getElementById('codeInput').value.trim();
+  if (!code) { showToast('Paste some code first!', 'error'); return; }
+
+  const output = document.getElementById('outputArea');
+  const progress = document.getElementById('analyzeProgress');
+  const status = document.getElementById('analyzeStatus');
+
+  output.innerHTML = '<div class="output-line info">// Simulating code behavior…</div>';
+  status.textContent = 'SIMULATING';
+
+  let p = 0;
+  const interval = setInterval(() => { p = Math.min(p + 12, 90); progress.style.width = p + '%'; }, 55);
+
+  setTimeout(() => {
+    clearInterval(interval);
+    progress.style.width = '100%';
+    status.textContent = 'DONE';
+
+    const lines = code.split('\n');
+    const msgs = [];
+
+    // ── Static analysis helpers ──
+    const includes   = lines.filter(l => l.trim().startsWith('#include'));
+    const functions  = lines.filter(l => /\b(void|int|float|bool|char|long|double|String)\s+\w+\s*\(/.test(l));
+    const hasSetup   = code.includes('void setup()');
+    const hasLoop    = code.includes('void loop()');
+    const hasSerial  = code.includes('Serial.');
+    const hasWifi    = /wifi/i.test(code);
+    const hasDelay   = code.includes('delay(');
+    const hasBlink   = /blink|flash|toggle/i.test(code);
+
+    // ── Detect pin assignments ──
+    const pinModes = {};
+    const pinModeRe = /pinMode\s*\(\s*(\w+)\s*,\s*(INPUT|OUTPUT|INPUT_PULLUP)\s*\)/g;
+    let pm;
+    while ((pm = pinModeRe.exec(code)) !== null) pinModes[pm[1]] = pm[2];
+
+    // ── Detect digitalWrite calls ──
+    const digitalWrites = [];
+    const dwRe = /digitalWrite\s*\(\s*(\w+)\s*,\s*(HIGH|LOW|1|0)\s*\)/g;
+    let dw;
+    while ((dw = dwRe.exec(code)) !== null) digitalWrites.push({ pin: dw[1], val: dw[2] });
+
+    // ── Detect digitalRead / conditions ──
+    const digitalReads = [];
+    const drRe = /digitalRead\s*\(\s*(\w+)\s*\)/g;
+    let dr;
+    while ((dr = drRe.exec(code)) !== null) digitalReads.push(dr[1]);
+
+    // ── Detect analogRead / analogWrite ──
+    const analogReads  = [...code.matchAll(/analogRead\s*\(\s*(\w+)\s*\)/g)].map(m => m[1]);
+    const analogWrites = [...code.matchAll(/analogWrite\s*\(\s*(\w+)\s*,\s*(\w+)\s*\)/g)].map(m => ({ pin: m[1], val: m[2] }));
+
+    // ── Detect sensors / modules by keyword ──
+    const hasDHT        = /DHT|dht|humidity|temperature/i.test(code);
+    const hasUltrasonic = /ultrasonic|NewPing|trigPin|echoPin|pulseIn/i.test(code);
+    const hasLCD        = /LiquidCrystal|lcd\.|\.print\s*\(/i.test(code);
+    const hasServo      = /Servo|\.write\s*\(\d/i.test(code);
+    const hasRelay      = /relay|RELAY/i.test(code);
+    const hasMotor      = /motor|Motor|motorSpeed|analogWrite/i.test(code);
+    const hasIR         = /IRremote|irrecv|IrReceiver/i.test(code);
+    const hasSwitch     = /switch|button|btn|pushButton|digitalRead/i.test(code);
+    const hasLED        = /LED|led|digitalWrite.*HIGH|pin.*13/i.test(code);
+    const hasBuzzer     = /buzz|tone\s*\(/i.test(code);
+    const hasMQTT       = /PubSubClient|mqtt|MQTT/i.test(code);
+    const hasHTTP       = /HTTPClient|http\.begin|client\.get/i.test(code);
+
+    // ── Detect conditional logic linking inputs → outputs ──
+    // e.g. if (digitalRead(switchPin) == HIGH) { digitalWrite(ledPin, HIGH); }
+    const ifBlocks = [...code.matchAll(/if\s*\([^)]*digitalRead[^)]*\)[^{]*\{([^}]*)\}/g)];
+
+    msgs.push({ cls:'info',    txt:`// ════════ SIMULATION REPORT ════════` });
+    msgs.push({ cls:'comment', txt:`// Board: Arduino / ESP8266  |  Language: C++` });
+    msgs.push({ cls:'success', txt:`✓ Lines: ${lines.length}  |  Functions: ${functions.length}  |  Libs: ${includes.length}` });
+
+    if (!hasSetup) msgs.push({ cls:'error', txt:`✗ setup() missing — code won't compile` });
+    if (!hasLoop)  msgs.push({ cls:'error', txt:`✗ loop() missing — code won't compile` });
+
+    // ── Pin mode report ──
+    if (Object.keys(pinModes).length) {
+      msgs.push({ cls:'info', txt:`// ── Pin Configuration ──` });
+      Object.entries(pinModes).forEach(([pin, mode]) => {
+        const dir = mode === 'OUTPUT' ? '→ OUTPUT' : '← INPUT';
+        msgs.push({ cls:'comment', txt:`   Pin ${pin}: ${dir} (${mode})` });
+      });
+    }
+
+    // ── Simulate behavior ──
+    msgs.push({ cls:'info', txt:`// ── Behavioral Simulation ──` });
+
+    // Switch → LED logic
+    if (hasSwitch && hasLED) {
+      msgs.push({ cls:'success', txt:`✓ Switch detected → controlling LED` });
+      if (ifBlocks.length) {
+        msgs.push({ cls:'warning', txt:`  [SIM] Switch OFF → LED: ◯ OFF` });
+        msgs.push({ cls:'success', txt:`  [SIM] Switch ON  → LED: ● ON  (digitalWrite HIGH)` });
+      } else {
+        // Fallback: check digitalWrites
+        digitalWrites.forEach(dw => {
+          const state = (dw.val === 'HIGH' || dw.val === '1') ? '● ON' : '◯ OFF';
+          msgs.push({ cls: dw.val === 'HIGH' || dw.val === '1' ? 'success' : 'comment', txt:`  [SIM] Pin ${dw.pin}: LED → ${state}` });
+        });
+      }
+    } else if (hasLED && digitalWrites.length) {
+      msgs.push({ cls:'info', txt:`  [SIM] LED output pin(s) detected:` });
+      digitalWrites.forEach(dw => {
+        const on = dw.val === 'HIGH' || dw.val === '1';
+        msgs.push({ cls: on ? 'success' : 'comment', txt:`    Pin ${dw.pin}: LED → ${on ? '● ON' : '◯ OFF'}` });
+      });
+    }
+
+    // Blink detection
+    if (hasBlink || (digitalWrites.some(d => d.val==='HIGH') && digitalWrites.some(d => d.val==='LOW') && hasDelay)) {
+      msgs.push({ cls:'success', txt:`✓ Blink pattern detected` });
+      const delayMatches = [...code.matchAll(/delay\s*\(\s*(\d+)\s*\)/g)].map(m => parseInt(m[1]));
+      if (delayMatches.length >= 2) {
+        msgs.push({ cls:'warning', txt:`  [SIM] LED ON for ${delayMatches[0]}ms → OFF for ${delayMatches[1]}ms → repeat` });
+      } else if (delayMatches.length === 1) {
+        msgs.push({ cls:'warning', txt:`  [SIM] Toggling every ${delayMatches[0]}ms` });
+      }
+    }
+
+    // DHT sensor
+    if (hasDHT) {
+      msgs.push({ cls:'info', txt:`  [SIM] DHT sensor reading…` });
+      msgs.push({ cls:'success', txt:`  [SIM] Temperature: 24.5 °C  |  Humidity: 62.3 %` });
+    }
+
+    // Ultrasonic
+    if (hasUltrasonic) {
+      msgs.push({ cls:'info', txt:`  [SIM] Ultrasonic sensor triggered` });
+      msgs.push({ cls:'success', txt:`  [SIM] Distance measured: 18 cm` });
+    }
+
+    // LCD
+    if (hasLCD) {
+      const printMatches = [...code.matchAll(/\.print\s*\(\s*"([^"]+)"\s*\)/g)].map(m => m[1]);
+      msgs.push({ cls:'info', txt:`  [SIM] LCD initialized` });
+      if (printMatches.length) {
+        printMatches.slice(0,3).forEach(txt => msgs.push({ cls:'success', txt:`  [LCD] > "${txt}"` }));
+      } else {
+        msgs.push({ cls:'success', txt:`  [LCD] > "Hello World"` });
+      }
+    }
+
+    // Servo
+    if (hasServo) {
+      const servoAngles = [...code.matchAll(/\.write\s*\(\s*(\d+)\s*\)/g)].map(m => m[1]);
+      msgs.push({ cls:'info', txt:`  [SIM] Servo motor connected` });
+      if (servoAngles.length) {
+        servoAngles.slice(0,3).forEach(a => msgs.push({ cls:'success', txt:`  [SIM] Servo → position ${a}°` }));
+      } else {
+        msgs.push({ cls:'success', txt:`  [SIM] Servo → sweeping 0°–180°` });
+      }
+    }
+
+    // Relay
+    if (hasRelay) {
+      msgs.push({ cls:'info', txt:`  [SIM] Relay module detected` });
+      msgs.push({ cls:'warning', txt:`  [SIM] Relay: OPEN (default state)` });
+      if (hasSwitch) msgs.push({ cls:'success', txt:`  [SIM] Switch ON → Relay: CLOSED → Load: ● ON` });
+    }
+
+    // Motor / PWM
+    if (hasMotor && analogWrites.length) {
+      msgs.push({ cls:'info', txt:`  [SIM] Motor control via PWM` });
+      analogWrites.slice(0,3).forEach(aw => {
+        const pct = Math.round((parseInt(aw.val)||128) / 255 * 100);
+        msgs.push({ cls:'success', txt:`  [SIM] Pin ${aw.pin}: PWM → ${aw.val} (${pct}% speed)` });
+      });
+    }
+
+    // Buzzer / tone
+    if (hasBuzzer) {
+      const tones = [...code.matchAll(/tone\s*\(\s*\w+\s*,\s*(\d+)/g)].map(m => m[1]);
+      msgs.push({ cls:'info', txt:`  [SIM] Buzzer activated` });
+      if (tones.length) tones.slice(0,3).forEach(f => msgs.push({ cls:'success', txt:`  [SIM] Tone: ${f} Hz` }));
+      else msgs.push({ cls:'success', txt:`  [SIM] Buzzer: beep` });
+    }
+
+    // Serial output
+    if (hasSerial) {
+      const serialPrints = [...code.matchAll(/Serial\.print(?:ln)?\s*\(\s*"([^"]+)"\s*\)/g)].map(m => m[1]);
+      msgs.push({ cls:'info', txt:`  [SERIAL] Monitor output:` });
+      if (serialPrints.length) {
+        serialPrints.slice(0,5).forEach(t => msgs.push({ cls:'success', txt:`  > "${t}"` }));
+      } else {
+        msgs.push({ cls:'comment', txt:`  > (dynamic values — connect Serial Monitor at runtime)` });
+      }
+    }
+
+    // WiFi
+    if (hasWifi) {
+      const ssidMatch = code.match(/ssid\s*=\s*"([^"]+)"/);
+      const ssid = ssidMatch ? ssidMatch[1] : 'YourNetwork';
+      msgs.push({ cls:'info', txt:`  [WiFi] Connecting to "${ssid}"…` });
+      msgs.push({ cls:'success', txt:`  [WiFi] Connected! IP: 192.168.1.42` });
+      if (hasHTTP) msgs.push({ cls:'success', txt:`  [HTTP] Request sent → 200 OK` });
+      if (hasMQTT) msgs.push({ cls:'success', txt:`  [MQTT] Broker connected → subscribing to topics` });
+    }
+
+    // IR
+    if (hasIR) {
+      msgs.push({ cls:'info', txt:`  [SIM] IR receiver active` });
+      msgs.push({ cls:'success', txt:`  [SIM] IR code received: 0xFF30CF (PLAY)` });
+    }
+
+    // analogRead
+    if (analogReads.length) {
+      msgs.push({ cls:'info', txt:`  [SIM] Analog input(s) reading:` });
+      analogReads.slice(0,3).forEach(pin => msgs.push({ cls:'success', txt:`  Pin ${pin}: analogRead → 512 (~2.5V)` }));
+    }
+
+    // ── Library warnings ──
+    const uploadedNames = uploadedLibraries.map(l => l.name.replace(/\.zip$/i,'').toLowerCase());
+    const missingLibs = includes
+      .map(i => i.replace('#include','').trim().replace(/[<>"]/g,'').split('.')[0].toLowerCase())
+      .filter(lib => lib.length > 2 && !uploadedNames.some(ul => ul.includes(lib) || lib.includes(ul)));
+    if (missingLibs.length) msgs.push({ cls:'warning', txt:`! Missing libs not uploaded: ${missingLibs.join(', ')}` });
+    if (hasDelay) msgs.push({ cls:'warning', txt:`! delay() found — blocks execution during wait` });
+
+    msgs.push({ cls:'comment', txt:`// ───────────────────────────────────` });
+    msgs.push({ cls:'success', txt:`✓ Simulation complete` });
+
+    output.innerHTML = msgs.map((m, i) => `<div class="output-line ${m.cls}" style="animation-delay:${i * 28}ms">${m.txt}</div>`).join('');
+    showToast('Simulation complete!', 'success');
+    if (window.innerWidth <= 640) {
+      switchCodeTab('output');
+    } else {
+      const outPanel = document.getElementById('codeOutputPanel');
+      if (outPanel) outPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, 700);
+}
+
+// ── LIBRARIES ──
+let uploadedLibraries = [];
+
+const builtinLibraries = [
+  { name:'ESP8266WiFi',        desc:'WiFi for ESP8266',         installed:true  },
+  { name:'ESP8266HTTPClient',  desc:'HTTP requests on ESP8266', installed:true  },
+  { name:'WiFiClient',         desc:'TCP client (ESP/Arduino)', installed:true  },
+  { name:'Wire',               desc:'I²C communication',        installed:true  },
+  { name:'SPI',                desc:'SPI bus support',          installed:true  },
+  { name:'Servo',              desc:'Servo motor control',      installed:true  },
+  { name:'LiquidCrystal',     desc:'LCD display (parallel)',   installed:true  },
+  { name:'LiquidCrystal_I2C', desc:'LCD via I²C adapter',     installed:false },
+  { name:'DHT',                desc:'DHT11/DHT22 temp/humidity',installed:false },
+  { name:'Adafruit_Sensor',    desc:'Unified sensor driver',    installed:false },
+  { name:'IRremote',           desc:'IR remote send/receive',   installed:false },
+  { name:'EEPROM',             desc:'EEPROM read/write',        installed:true  },
+  { name:'ArduinoJson',        desc:'JSON parsing & building',  installed:false },
+  { name:'PubSubClient',       desc:'MQTT client',              installed:false },
+  { name:'NewPing',            desc:'Ultrasonic (HC-SR04)',     installed:false },
+  { name:'Keypad',             desc:'Matrix keypad input',      installed:false },
+  { name:'SoftwareSerial',     desc:'Software UART',            installed:true  },
+  { name:'OneWire',            desc:'1-Wire protocol (DS18B20)',installed:false },
+  { name:'DallasTemperature',  desc:'DS18B20 temp sensor',      installed:false },
+  { name:'Ticker',             desc:'ESP8266 timer callbacks',  installed:true  },
+];
+
+function renderBuiltinLibraries() {
+  const el = document.getElementById('builtinLibsList');
+  if (!el) return;
+  el.innerHTML = builtinLibraries.map(lib => `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;transition:border-color 0.15s;" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div>
+        <div style="font-size:0.8rem;font-weight:600;color:var(--text);font-family:'DM Mono',monospace;">${lib.name}</div>
+        <div style="font-size:0.7rem;color:var(--text3);margin-top:1px;">${lib.desc}</div>
+      </div>
+      <span style="font-size:0.68rem;font-weight:600;padding:3px 9px;border-radius:100px;flex-shrink:0;${lib.installed ? 'background:rgba(45,224,138,0.1);color:var(--green);border:1px solid rgba(45,224,138,0.25);' : 'background:rgba(124,92,252,0.1);color:var(--purple);border:1px solid rgba(124,92,252,0.22);'}">${lib.installed ? '✓ Built-in' : '↓ Install'}</span>
+    </div>
+  `).join('');
+}
+
+
+
+function formatFileSize(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+}
+
+function renderUploadedLibraries() {
+  const list = document.getElementById('uploadedLibsList');
+  const countTag = document.getElementById('libCountTag');
+  if (countTag) countTag.textContent = uploadedLibraries.length + ' uploaded';
+  if (!uploadedLibraries.length) {
+    list.innerHTML = '<div class="lib-empty-hint">No libraries added yet. Upload a .zip file above.</div>';
+    return;
+  }
+  list.innerHTML = uploadedLibraries.map((lib, i) => `
+    <div class="uploaded-lib-item">
+      <div class="uploaded-lib-name">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--purple)"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        <span>${lib.name}</span>
+        <span class="uploaded-lib-size">${lib.size}</span>
+      </div>
+      <button class="lib-remove-btn" onclick="removeLibrary(${i})">
+        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        Remove
+      </button>
+    </div>
+  `).join('');
+}
+
+function handleZipUpload(event) {
+  const files = Array.from(event.target.files || []);
+  let added = 0;
+  files.forEach(file => {
+    if (!file.name.toLowerCase().endsWith('.zip')) { showToast(`${file.name} is not a .zip file`, 'error'); return; }
+    if (uploadedLibraries.some(lib => lib.name === file.name)) { showToast(`${file.name} already added`, 'info'); return; }
+    uploadedLibraries.push({ name: file.name, size: formatFileSize(file.size), file });
+    added++;
+  });
+  event.target.value = '';
+  if (added > 0) { renderUploadedLibraries(); showToast(`${added} librar${added > 1 ? 'ies' : 'y'} added!`, 'success'); }
+}
+
+function removeLibrary(i) {
+  const name = uploadedLibraries[i].name;
+  uploadedLibraries.splice(i, 1);
+  renderUploadedLibraries();
+  showToast(`${name} removed`, 'info');
+}
+
+// Drag & drop for zip zone — use event delegation so it works even when inside a hidden page
+document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('dragover', e => {
+    const zone = document.getElementById('zipDropZone');
+    if (zone && (zone === e.target || zone.contains(e.target))) {
+      e.preventDefault();
+      zone.classList.add('drag-over');
+    }
+  });
+  document.addEventListener('dragleave', e => {
+    const zone = document.getElementById('zipDropZone');
+    if (zone && !zone.contains(e.relatedTarget)) {
+      zone.classList.remove('drag-over');
+    }
+  });
+  document.addEventListener('drop', e => {
+    const zone = document.getElementById('zipDropZone');
+    if (zone && (zone === e.target || zone.contains(e.target))) {
+      e.preventDefault();
+      zone.classList.remove('drag-over');
+      const dt = e.dataTransfer;
+      if (dt && dt.files.length) handleZipUpload({ target: { files: dt.files, value: '' } });
+    }
+  });
+});
+
+function saveCode() {
+  const code = document.getElementById('codeInput').value;
+  if (!code.trim()) { showToast('Nothing to save — editor is empty!', 'error'); return; }
+  const savedAt = Date.now();
+
+  // Always save to localStorage immediately as a reliable fallback
+  try {
+    const localSaves = JSON.parse(localStorage.getItem('localSavedCodes') || '{}');
+    const localKey = 'local_' + savedAt;
+    localSaves[localKey] = { code, savedAt };
+    // Keep only last 20 local saves
+    const keys = Object.keys(localSaves).sort();
+    while (keys.length > 20) { delete localSaves[keys.shift()]; }
+    localStorage.setItem('localSavedCodes', JSON.stringify(localSaves));
+    const ts = new Date(savedAt);
+    document.getElementById('saveTimestamp').textContent = 'Saved ' + ts.toLocaleTimeString();
+    showToast('Code saved locally!', 'success');
+    refreshSavedFiles();
+  } catch(e) { /* localStorage unavailable */ }
+
+  // Also try Firebase in background
+  onFirebaseReady(() => {
+    if (!window.firebaseReady || !window._db) return;
+    try {
+      const newRef = window._push(window._ref(window._db, 'savedCodes'));
+      window._set(newRef, { code, savedAt }).then(() => {
+        showToast('Also synced to Firebase ☁️', 'success');
+        refreshSavedFiles();
+      }).catch(() => {}); // local save already succeeded
+    } catch(e) {}
+  });
+}
+
+function loadCode(key, src) {
+  if (src === 'local') {
+    try {
+      const localSaves = JSON.parse(localStorage.getItem('localSavedCodes') || '{}');
+      const data = localSaves[key];
+      if (data) {
+        document.getElementById('codeInput').value = data.code;
+        updateLineCount();
+        const ts = new Date(data.savedAt);
+        document.getElementById('saveTimestamp').textContent = 'Loaded from ' + ts.toLocaleDateString() + ' ' + ts.toLocaleTimeString();
+        showToast('Code loaded!', 'success');
+        if (window.innerWidth <= 640) switchCodeTab('input');
+      }
+    } catch(e) { showToast('Load failed', 'error'); }
+    return;
+  }
+  // Cloud (Firebase)
+  onFirebaseReady(() => {
+    if (!window.firebaseReady || !window._db) { showToast('Firebase not available', 'error'); return; }
+    try {
+      window._onValue(window._ref(window._db, 'savedCodes/' + key), (snap) => {
+        const data = snap.val();
+        if (data) {
+          document.getElementById('codeInput').value = data.code;
+          updateLineCount();
+          const ts = new Date(data.savedAt);
+          document.getElementById('saveTimestamp').textContent = 'Loaded from ' + ts.toLocaleDateString() + ' ' + ts.toLocaleTimeString();
+          showToast('Code loaded!', 'success');
+          if (window.innerWidth <= 640) switchCodeTab('input');
+        }
+      }, { onlyOnce: true });
+    } catch(e) { showToast('Load failed', 'error'); }
+  });
+}
+
+function deleteCode(key, src) {
+  if (src === 'local') {
+    try {
+      const localSaves = JSON.parse(localStorage.getItem('localSavedCodes') || '{}');
+      delete localSaves[key];
+      localStorage.setItem('localSavedCodes', JSON.stringify(localSaves));
+      showToast('File deleted', 'info');
+      refreshSavedFiles();
+    } catch(e) { showToast('Delete failed', 'error'); }
+    return;
+  }
+  // Cloud (Firebase)
+  onFirebaseReady(() => {
+    if (!window.firebaseReady || !window._db) { showToast('Firebase not available', 'error'); return; }
+    try {
+      window._remove(window._ref(window._db, 'savedCodes/' + key)).then(() => {
+        showToast('File deleted', 'info');
+        refreshSavedFiles();
+      });
+    } catch(e) { showToast('Delete failed', 'error'); }
+  });
+}
+
+function loadLastCode() {
+  // Try local saves first
+  try {
+    const localSaves = JSON.parse(localStorage.getItem('localSavedCodes') || '{}');
+    const keys = Object.keys(localSaves).sort();
+    if (keys.length) {
+      const lastKey = keys[keys.length - 1];
+      document.getElementById('codeInput').value = localSaves[lastKey].code;
+      updateLineCount();
+      const ts = new Date(localSaves[lastKey].savedAt);
+      document.getElementById('saveTimestamp').textContent = 'Loaded from ' + ts.toLocaleDateString() + ' ' + ts.toLocaleTimeString();
+      showToast('Latest code loaded!', 'success');
+      return;
+    }
+  } catch(e) {}
+
+  // Fallback to Firebase
+  if (window.firebaseReady && window._db) {
+    try {
+      window._onValue(window._ref(window._db, 'savedCodes'), (snap) => {
+        const data = snap.val();
+        if (data) {
+          const keys = Object.keys(data);
+          const lastKey = keys[keys.length - 1];
+          document.getElementById('codeInput').value = data[lastKey].code;
+          updateLineCount();
+          const ts = new Date(data[lastKey].savedAt);
+          document.getElementById('saveTimestamp').textContent = 'Loaded from ' + ts.toLocaleDateString() + ' ' + ts.toLocaleTimeString();
+          showToast('Latest code loaded!', 'success');
+        } else {
+          showToast('No saved code found', 'info');
+        }
+      }, { onlyOnce: true });
+    } catch(e) { showToast('Load failed', 'error'); }
+  } else {
+    showToast('No saved code found', 'info');
+  }
+}
+
+function refreshSavedFiles() {
+  const list = document.getElementById('savedFilesList');
+  const countEl = document.getElementById('savedFilesCount');
+  list.innerHTML = '<div style="color:var(--text3);font-size:0.82rem;font-family:\'DM Mono\',monospace;padding:4px 0;">// Loading…</div>';
+
+  const loadSVG = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
+  const delSVG  = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+
+  function renderSavedList(allEntries) {
+    if (!allEntries.length) {
+      list.innerHTML = '<div style="text-align:center;padding:3rem 1rem;color:var(--text3);font-size:0.85rem;">No saved files yet.<br>Hit <strong style="color:var(--purple)">Save</strong> to store your code.</div>';
+      countEl.textContent = '0 files saved';
+      document.getElementById('dashLibCount').textContent = '0';
+      return;
+    }
+    countEl.textContent = allEntries.length + ' file' + (allEntries.length !== 1 ? 's' : '') + ' saved';
+    document.getElementById('dashLibCount').textContent = allEntries.length;
+    list.innerHTML = allEntries.map(([key, val, src]) => {
+      const ts = new Date(val.savedAt);
+      const preview = (val.code || '').split('\n').slice(0, 2).join(' ').substring(0, 80);
+      const lineCount = (val.code || '').split('\n').length;
+      const srcBadge = src === 'local'
+        ? `<span style="font-size:0.65rem;padding:2px 7px;border-radius:100px;background:rgba(79,245,228,0.1);color:var(--cyan);border:1px solid rgba(79,245,228,0.2);margin-left:4px;">local</span>`
+        : `<span style="font-size:0.65rem;padding:2px 7px;border-radius:100px;background:rgba(124,92,252,0.1);color:var(--purple);border:1px solid rgba(124,92,252,0.2);margin-left:4px;">cloud</span>`;
+      return `<div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:all 0.18s;" onmouseover="this.style.borderColor='rgba(124,92,252,0.4)'" onmouseout="this.style.borderColor='var(--border)'">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div style="font-size:0.75rem;font-family:'DM Mono',monospace;color:var(--purple);">${ts.toLocaleDateString()} ${ts.toLocaleTimeString()}</div>
+            <div style="font-size:0.68rem;font-family:'DM Mono',monospace;color:var(--text3);">${lineCount} lines</div>
+            ${srcBadge}
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0;">
+            <button onclick="loadCode('${key}','${src}')" style="background:rgba(79,245,228,0.1);color:var(--cyan);border:1px solid rgba(79,245,228,0.25);border-radius:7px;padding:4px 10px;font-size:0.73rem;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;display:flex;align-items:center;gap:4px;transition:background 0.18s;" onmouseover="this.style.background='rgba(79,245,228,0.2)'" onmouseout="this.style.background='rgba(79,245,228,0.1)'">${loadSVG} Load</button>
+            <button onclick="deleteCode('${key}','${src}')" style="background:rgba(240,84,84,0.08);color:var(--red);border:1px solid rgba(240,84,84,0.18);border-radius:7px;padding:4px 8px;font-size:0.73rem;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;display:flex;align-items:center;transition:background 0.18s;" onmouseover="this.style.background='rgba(240,84,84,0.2)'" onmouseout="this.style.background='rgba(240,84,84,0.08)'">${delSVG}</button>
+          </div>
+        </div>
+        <div style="font-size:0.76rem;color:var(--text3);font-family:'DM Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${preview || '(empty)'}</div>
+      </div>`;
+    }).join('');
+  }
+
+  // Load from localStorage immediately
+  let localEntries = [];
+  try {
+    const localSaves = JSON.parse(localStorage.getItem('localSavedCodes') || '{}');
+    localEntries = Object.entries(localSaves).map(([k,v]) => [k, v, 'local']).reverse();
+  } catch(e) {}
+
+  // Try Firebase in parallel
+  let firebaseEntries = [];
+  let fbDone = false;
+
+  function mergeAndRender() {
+    const seen = new Set();
+    const merged = [...firebaseEntries, ...localEntries].filter(([k]) => {
+      if (seen.has(k)) return false; seen.add(k); return true;
+    }).sort((a, b) => (b[1].savedAt || 0) - (a[1].savedAt || 0));
+    renderSavedList(merged);
+  }
+
+  // Show local saves immediately
+  mergeAndRender();
+
+  if (window.firebaseReady && window._db) {
+    try {
+      window._onValue(window._ref(window._db, 'savedCodes'), (snap) => {
+        const data = snap.val();
+        if (data) {
+          firebaseEntries = Object.entries(data).map(([k,v]) => [k, v, 'cloud']).reverse();
+        }
+        fbDone = true;
+        mergeAndRender();
+      }, { onlyOnce: true });
+    } catch(e) {}
+  }
+}
+
+// ── CODE TABS ──
+const TAB_ORDER = ['input', 'output', 'saved', 'libs'];
+
+function movePill(tabEl) {
+  const tabBar = document.getElementById('codeTabs');
+  if (!tabBar || !tabEl) return;
+  const barRect = tabBar.getBoundingClientRect();
+  const btnRect = tabEl.getBoundingClientRect();
+  const pill = tabBar.querySelector('.tab-pill');
+  if (!pill) return;
+  pill.style.width  = btnRect.width + 'px';
+  pill.style.left   = (btnRect.left - barRect.left) + 'px';
+}
+
+function switchCodeTab(tab) {
+  const panels = {
+    input:  document.getElementById('codeInputPanel'),
+    output: document.getElementById('codeOutputPanel'),
+    saved:  document.getElementById('codeSavedPanel'),
+    libs:   document.getElementById('codeLibsPanel'),
+  };
+  const tabEls = {
+    input:  document.getElementById('tabInput'),
+    output: document.getElementById('tabOutput'),
+    saved:  document.getElementById('tabSaved'),
+    libs:   document.getElementById('tabLibs'),
+  };
+
+  // Update active tab button & move pill
+  Object.entries(tabEls).forEach(([key, el]) => {
+    if (!el) return;
+    el.classList.toggle('active', key === tab);
+  });
+  movePill(tabEls[tab]);
+
+  const isMobile = window.matchMedia('(max-width: 640px)').matches;
+
+  if (isMobile) {
+    Object.entries(panels).forEach(([key, el]) => {
+      if (!el) return;
+      if (key === tab) {
+        el.classList.add('mobile-active');
+        el.style.animation = 'none';
+        el.offsetHeight;
+        el.style.animation = '';
+      } else {
+        el.classList.remove('mobile-active');
+      }
+    });
+  } else {
+    const target = panels[tab];
+    if (target) {
+      target.style.animation = 'none';
+      target.offsetHeight;
+      target.style.animation = 'panelSlideIn 0.35s cubic-bezier(0.4,0,0.2,1) both';
+      target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+}
+
+// ── HARDWARE ──
+function renderHardware(filter = '') {
+  const tbody = document.getElementById('hwBody');
+  const filtered = filter ? hardware.filter(h => h.name.toLowerCase().includes(filter) || h.cat.toLowerCase().includes(filter)) : hardware;
+  tbody.innerHTML = filtered.map(h => `
+    <tr>
+      <td>#${String(h.id).padStart(2,'0')}</td>
+      <td>${h.name}</td>
+      <td><span class="cat-badge ${h.cls}">${h.cat}</span></td>
+      <td><span style="font-size:0.8rem; color:var(--green);display:inline-flex;align-items:center;gap:5px;"><svg viewBox="0 0 24 24" width="8" height="8" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>Available</span></td>
+    </tr>
+  `).join('');
+}
+
+function filterHardware() { renderHardware(document.getElementById('hwSearch').value.toLowerCase()); }
+
+// ── FIREBASE INIT ──
+function initFirebase() {
+  onFirebaseReady(() => {
+    try {
+      window._onValue(window._ref(window._db, 'items'), (snapshot) => {
+        allItems = snapshot.val() || {};
+        renderItems(allItems);
+        setFbStatus(true);
+      });
+    } catch(e) {
+      setFbStatus(false);
+      document.getElementById('fbSetupNotice').style.display = 'block';
+    }
+  });
+
+  setTimeout(() => {
+    if (!window.firebaseReady) {
+      setFbStatus(false);
+      document.getElementById('fbSetupNotice').style.display = 'block';
+    }
+  }, 3000);
+}
+
+// ── INIT ──
+renderHardware();
+initFirebase();
+
+document.addEventListener('DOMContentLoaded', () => {
+  refreshSavedFiles();
+  renderBuiltinLibraries();
+  // Init pill to first tab using JS measurement
+  requestAnimationFrame(() => {
+    movePill(document.getElementById('tabInput'));
+  });
+  // On mobile, ensure the input panel is visible by default
+  if (window.matchMedia('(max-width: 640px)').matches) {
+    const inputPanel = document.getElementById('codeInputPanel');
+    if (inputPanel) inputPanel.classList.add('mobile-active');
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && document.activeElement.id === 'newItemName') addItem();
+});
+</script>
+</body>
+</html>
